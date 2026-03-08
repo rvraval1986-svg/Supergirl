@@ -1,0 +1,203 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Mom</title><style>
+
+body{
+margin:0;
+background:#fff5f7;
+font-family:Arial;
+text-align:center;
+overflow:hidden;
+}
+
+/* envelope */
+
+.wrapper{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+cursor:pointer;
+}
+
+.envelope{
+width:280px;
+height:180px;
+background:white;
+border:2px solid #ddd;
+position:relative;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.flap{
+position:absolute;
+top:-90px;
+width:0;
+height:0;
+border-left:140px solid transparent;
+border-right:140px solid transparent;
+border-bottom:90px solid #f0f0f0;
+transform-origin:bottom;
+transition:1s;
+}
+
+.envelope.open .flap{
+transform:rotateX(180deg);
+}
+
+/* letter */
+
+.letter{
+position:absolute;
+width:260px;
+background:white;
+border:1px solid #ccc;
+padding:20px;
+left:50%;
+transform:translateX(-50%);
+top:160px;
+opacity:0;
+transition:1s;
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+.show{
+top:40px;
+opacity:1;
+}
+
+.message{
+font-size:20px;
+line-height:1.6;
+}
+
+/* rose petals */
+
+.petal{
+position:absolute;
+font-size:24px;
+animation:fall 6s linear infinite;
+}
+
+@keyframes fall{
+
+0%{
+transform:translateY(-100px) rotate(0deg);
+opacity:1;
+}
+
+100%{
+transform:translateY(100vh) rotate(360deg);
+opacity:0;
+}
+
+}
+
+/* sparkles */
+
+.sparkle{
+position:absolute;
+font-size:18px;
+animation:spark 2s linear infinite;
+}
+
+@keyframes spark{
+
+0%{opacity:0; transform:scale(0.5);}
+50%{opacity:1; transform:scale(1.2);}
+100%{opacity:0; transform:scale(0.5);}
+
+}
+
+.footer{
+position:absolute;
+bottom:20px;
+width:100%;
+font-size:22px;
+color:#444;
+}
+
+</style></head><body><div class="wrapper" onclick="openEnvelope()"><div class="envelope" id="env">
+<div class="flap"></div>
+</div><h2>Mom Open 💌</h2></div><div class="letter" id="letter"><div class="message">Happy Women's Day 🌸<br><br>
+
+Maa bole “main gussa nahi hoon”…<br>
+Par plate thodi zor se rakh de…<br>
+Darwaza thoda tez band ho…<br><br>
+
+Tab samaj jaana…<br>
+Maa thodi si gussa hai ❤️
+
+</div></div><audio id="song">
+<source src="song.mp3" type="audio/mpeg">
+</audio><div class="footer">
+Happy Women's Day 🌷
+</div><script>
+
+function openEnvelope(){
+
+document.getElementById("env").classList.add("open")
+
+setTimeout(function(){
+
+document.getElementById("letter").classList.add("show")
+
+document.getElementById("song").play()
+
+startPetals()
+startSparkles()
+
+},800)
+
+}
+
+/* rose petals */
+
+function startPetals(){
+
+setInterval(function(){
+
+var petal=document.createElement("div")
+
+petal.className="petal"
+
+petal.innerHTML="🌹"
+
+petal.style.left=Math.random()*100+"vw"
+
+petal.style.fontSize=(20+Math.random()*20)+"px"
+
+document.body.appendChild(petal)
+
+setTimeout(()=>petal.remove(),6000)
+
+},300)
+
+}
+
+/* sparkles */
+
+function startSparkles(){
+
+setInterval(function(){
+
+var sparkle=document.createElement("div")
+
+sparkle.className="sparkle"
+
+sparkle.innerHTML="✨"
+
+sparkle.style.left=Math.random()*100+"vw"
+sparkle.style.top=Math.random()*100+"vh"
+
+document.body.appendChild(sparkle)
+
+setTimeout(()=>sparkle.remove(),2000)
+
+},200)
+
+}
+
+</script></body>
+</html>
